@@ -1,0 +1,34 @@
+name: Docker Build and Health Check
+
+on:
+  push:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t myapp .
+
+      # Bonus: run the container and verify /health endpoint
+      - name: Run container and test /health
+        run: |
+          docker run -d --name myapp-ci -p 5000:5000 myapp
+          for i in $(seq 1 10); do
+            if curl -fsS http://localhost:5000/health; then
+              echo ""
+              echo "Health check passed!"
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs myapp-ci
+          exit 1
+
+      - name: Stop and remove container
+        if: always()
+        run: docker rm -f myapp-ci || true
