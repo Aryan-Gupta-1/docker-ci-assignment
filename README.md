@@ -17,9 +17,10 @@ curl localhost:5000/health
 
 **Health Check Output:**
 ```text
-<!--{"status":"ok"} -->
+{"status":"ok"}
 ```
-![Health Check](./Screenshot 2026-11-27 171223-1.png)
+
+![Health Check](health-check.png)
 
 To stop and remove the container when done:
 ```bash
